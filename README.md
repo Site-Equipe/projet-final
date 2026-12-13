@@ -9,8 +9,8 @@ Ce dépôt contient le projet final d'administration Linux : un site PHP servi p
 - Docker Engine.
 - curl.
 
-## Installation
-Clonez le dépôt puis entrez dans le dossier :
+## Installation sur un serveur neuf
+Mettez à jour le système et installez Git, Docker Engine et curl selon les procédures vues en TP. Clonez ensuite le dépôt :
 
 ```bash
 git clone https://github.com/Site-Equipe/projet-final.git
