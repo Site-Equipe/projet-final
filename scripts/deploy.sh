@@ -34,7 +34,7 @@ for attempt in {1..10}; do
   sleep 2
 done
 
-# Signale l'échec si le site ne répond toujours pas.
+# Signale l'échec et affiche les derniers journaux pour faciliter le diagnostic.
 echo "Échec du déploiement : le site ne répond pas sur le port 8081." >&2
 docker logs --tail 50 site >&2 || true
 exit 1
