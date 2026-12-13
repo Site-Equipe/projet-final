@@ -5,6 +5,14 @@ set -Eeuo pipefail
 # Se place à la racine du dépôt, quel que soit le répertoire courant.
 cd "$(git rev-parse --show-toplevel)"
 
+# Vérifie la présence des outils requis avant de commencer.
+for command in git docker curl; do
+  if ! command -v "$command" >/dev/null 2>&1; then
+    echo "Échec du déploiement : commande requise introuvable : $command" >&2
+    exit 1
+  fi
+done
+
 # Récupère les dernières modifications de la branche principale.
 git pull --ff-only origin main
 
