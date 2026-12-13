@@ -16,7 +16,7 @@
   </main>
   <section id="about" class="about">
     <h2>Une infrastructure, une équipe.</h2>
-    <p>Site de démonstration réalisé dans le cadre du projet final.</p>
+    <p>Site de démonstration réalisé dans le cadre du projet final. Il est volontairement léger afin de laisser l'évaluation porter sur l'infrastructure et l'automatisation.</p>
   </section>
 </body>
 </html>
