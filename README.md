@@ -47,7 +47,10 @@ Les captures doivent être réalisées sur la machine de l'équipe après les te
 3. `curl.png` : résultat de `curl http://votre-equipe.test:8081`.
 
 ## Répartition du travail
-À compléter avec les contributions réellement réalisées par chaque membre pendant le projet.
+- Axel (`Azzgar-gif`) : script de statistiques (à confirmer par l'historique final).
+- Arthur (`arthur-hrg`) : script de déploiement (à confirmer par l'historique final).
+- NydaDS (`danyds7820-cmd`) : Dockerfile (à confirmer par l'historique final).
+- La création du site et la consolidation du README sont à confirmer par les commits finaux.
 
 ## Développement
 Les changements passent par une branche dédiée et une Pull Request vers `main`. Les Pull Requests sont fusionnées en Squash après revue et approbation.
