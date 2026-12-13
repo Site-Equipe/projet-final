@@ -1,52 +1,51 @@
 #!/usr/bin/env bash
-# Arrête le script en cas d'erreur non gérée.
-set -Eeuo pipefail
+# Arrête le script si une commande importante échoue.
+set -e
 
-# Utilise le premier argument comme nom de conteneur, ou site par défaut.
+# Choisit le nom du conteneur donné en argument, ou "site" par défaut.
 container="${1:-site}"
 
-# Vérifie que Docker est disponible.
-if ! command -v docker >/dev/null 2>&1; then
-  echo "Erreur : Docker est introuvable." >&2
-  exit 1
-fi
-
-# Vérifie que le conteneur existe.
+# Vérifie que le conteneur existe avant de lire ses journaux.
 if ! docker container inspect "$container" >/dev/null 2>&1; then
-  echo "Erreur : le conteneur '$container' n'existe pas." >&2
+  echo "Erreur : le conteneur '$container' n'existe pas."
   exit 1
 fi
 
-# Récupère les journaux Apache du conteneur.
+# Récupère les journaux du conteneur en masquant les messages d'erreur.
 logs="$(docker logs "$container" 2>/dev/null || true)"
 
-# Refuse de produire des statistiques si aucun journal de visite n'est disponible.
+# Vérifie que le conteneur possède des journaux.
 if [[ -z "$logs" ]]; then
-  echo "Aucune visite enregistrée dans les journaux du conteneur '$container'."
+  echo "Aucune visite enregistrée pour le conteneur '$container'."
   exit 1
 fi
 
-# Compte les lignes de requêtes HTTP Apache.
-requests="$(printf '%s\n' "$logs" | grep -Ec '"(GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) ' || true)"
+# Compte les requêtes GET enregistrées dans les journaux.
+requests="$(printf '%s\n' "$logs" | grep -c '"GET ' || true)"
 
 # Compte les réponses HTTP 404.
-errors_404="$(printf '%s\n' "$logs" | grep -Ec '" 404 ' || true)"
+errors_404="$(printf '%s\n' "$logs" | grep -c ' 404 ' || true)"
 
-# Extrait l'adresse IP la plus fréquente.
-top_ip="$(printf '%s\n' "$logs" | grep -E '"(GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) ' | cut -d ' ' -f 1 | sort | uniq -c | sort -rn | head -n 1 || true)"
+# Cherche l'adresse IP qui apparaît le plus souvent.
+top_ip="$(printf '%s\n' "$logs" | grep '"GET ' | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n1 | sed 's/^ *[0-9]* //' || true)"
 
-# Extrait la page la plus demandée.
-top_page="$(printf '%s\n' "$logs" | grep -E '"(GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) ' | cut -d '"' -f 2 | cut -d ' ' -f 2 | sort | uniq -c | sort -rn | head -n 1 || true)"
+# Cherche la page qui apparaît le plus souvent dans les requêtes GET.
+top_page="$(printf '%s\n' "$logs" | grep '"GET ' | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n1 | sed 's/^ *[0-9]* //' || true)"
 
-# Vérifie qu'au moins une requête a été enregistrée.
+# Vérifie qu'au moins une visite a été enregistrée.
 if [[ "$requests" -eq 0 ]]; then
-  echo "Aucune visite HTTP exploitable pour le conteneur '$container'."
+  echo "Aucune visite HTTP enregistrée pour le conteneur '$container'."
   exit 1
 fi
 
-# Affiche les indicateurs demandés.
-printf 'Statistiques du conteneur : %s\n' "$container"
-printf 'Nombre de requêtes : %s\n' "$requests"
-printf 'Erreurs 404 : %s\n' "$errors_404"
-printf 'IP la plus active : %s\n' "${top_ip:-Indisponible}"
-printf 'Page la plus demandée : %s\n' "${top_page:-Indisponible}"
+# Affiche le nombre de requêtes.
+echo "Requêtes : $requests"
+
+# Affiche le nombre d'erreurs 404.
+echo "Erreurs 404 : $errors_404"
+
+# Affiche l'adresse IP la plus active.
+echo "IP la plus active : $top_ip"
+
+# Affiche la page la plus demandée.
+echo "Page la plus demandée : $top_page"
