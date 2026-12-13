@@ -5,6 +5,12 @@ set -Eeuo pipefail
 # Utilise le premier argument comme nom de conteneur, ou site par défaut.
 container="${1:-site}"
 
+# Vérifie que Docker est disponible.
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Erreur : Docker est introuvable." >&2
+  exit 1
+fi
+
 # Vérifie que le conteneur existe.
 if ! docker container inspect "$container" >/dev/null 2>&1; then
   echo "Erreur : le conteneur '$container' n'existe pas." >&2
