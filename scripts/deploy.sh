@@ -33,6 +33,7 @@ fi
 docker run -d --name site -p 8081:80 projet-final
 # Vérifie que le site répond
 if curl --fail --silent --retry 5 --retry-connrefused \
+    --connect-timeout 2 --max-time 5 \
     --retry-delay 1 http://localhost:8081 >/dev/null; then
 
     # Confirme la réussite
