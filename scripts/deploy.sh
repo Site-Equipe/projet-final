@@ -31,6 +31,10 @@ fi
 
 # Lance le nouveau conteneur
 docker run -d --name site -p 8081:80 projet-final
+
+# Attend 2 secondes pour laisser le temps à Apache de démarrer
+sleep 2
+
 # Vérifie que le site répond
 if curl --fail --silent --retry 5 --retry-connrefused \
     --connect-timeout 2 --max-time 5 \
