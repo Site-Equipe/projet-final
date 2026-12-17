@@ -3,3 +3,7 @@
 .gitignore
 README.md
 *.log
+scripts/
+docs/
+.DS_store
+*. tmp
