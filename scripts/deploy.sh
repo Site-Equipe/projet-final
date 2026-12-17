@@ -41,6 +41,8 @@ if curl --fail --silent --retry 5 --retry-connrefused \
 else
     # Signale un échec
     echo "Échec du déploiement"
+    # Affiche les derniers journaux pour identifier le problème
+    docker logs --tail 20 site >&2 || true
 
     # Termine avec un code d'erreur
     exit 1
