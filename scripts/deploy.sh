@@ -14,7 +14,11 @@ if [ "$(git branch --show-current)" != "main" ]; then
     echo "Le déploiement doit être lancé depuis main"
     exit 1
 fi
-
+# Vérifie que Docker est disponible
+if ! docker info >/dev/null 2>&1; then
+    echo "Échec du déploiement : Docker est indisponible"
+    exit 1
+fi
 # Récupère les dernières modifications
 git pull --ff-only origin main
 # Construit l'image Docker
