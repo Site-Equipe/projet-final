@@ -142,3 +142,19 @@ Il est également possible de préciser le nom du conteneur :
 - Apache
 - Bash
 - HTML et CSS
+
+## Captures d'écran
+
+Tests réalisés sur le serveur Ubuntu de Dany.
+
+### Déploiement réussi
+
+![Déploiement réussi](docs/screenshots/deploy.jpeg)
+
+### Statistiques du site
+
+![Statistiques](docs/screenshots/stats.jpeg)
+
+### Vérification du domaine local avec curl
+
+![Vérification HTTP](docs/screenshots/curl.jpeg)
