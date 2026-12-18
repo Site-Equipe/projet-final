@@ -1,17 +1,17 @@
 # Projet final ECE — Linux, Git et Docker
 
-Final Project - Linux Server Administration, Git & Docker
+Déploiement en équipe d'un site web dans Docker sur un serveur Linux (Ubuntu / WSL), piloté en ligne de commande et géré via GitHub (Issues, Pull Requests, revues et résolution de conflit).
 
-## Installation sur Ubuntu
+## Installation sur un serveur neuf
 
-Installer les logiciels nécessaires :
+1. Installer les paquets nécessaires :
 
 ```bash
 sudo apt update
 sudo apt install -y docker.io git curl
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
-newgrp docker
+# Si le groupe docker n'est pas encore actif, rouvrir le terminal ou lancer : newgrp docker
 ```
 
 Cloner le projet :
@@ -21,6 +21,7 @@ mkdir -p ~/serveur
 cd ~/serveur
 git clone https://github.com/Site-Equipe/projet-final.git
 cd projet-final
+ls -l scripts/
 ```
 
 ## Vérifications Docker
@@ -42,34 +43,6 @@ Consulter les 20 derniers journaux du conteneur :
 ```bash
 docker logs --tail 20 site
 ```
-
-
-## Déploiement automatique
-
-Depuis le terminal Ubuntu, se placer dans le dossier du projet :
-
-```bash
-cd ~/serveur/projet-final
-git switch main
-```
-
-Lancer le script de déploiement :
-
-```bash
-./scripts/deploy.sh
-```
-
-Le script réalise automatiquement les opérations suivantes :
-
-- Récupération des dernières modifications Git.
-- Construction de l'image Docker.
-- Suppression de l'ancien conteneur si nécessaire.
-- Lancement du nouveau conteneur.
-- Vérification de la réponse HTTP du site.
-
-En cas de réussite, le script affiche « Déploiement réussi ».
-En cas d'échec, il affiche un message d'erreur.
-
 ## Configuration du domaine local
 
 Sur Ubuntu, modifier le fichier hosts :
@@ -86,6 +59,21 @@ Ajouter la ligne suivante :
 
 Enregistrer avec Ctrl+O, puis Entrée, et quitter avec Ctrl+X.
 
+
+## Déploiement automatique
+
+Depuis le terminal Ubuntu, se placer dans le dossier du projet :
+
+```bash
+cd ~/serveur/projet-final
+git switch main
+```
+
+Lancer le script de déploiement :
+
+```bash
+./scripts/deploy.sh
+```
 Tester le domaine depuis Ubuntu :
 
 ```bash
@@ -95,6 +83,20 @@ curl http://site-equipe.test:8081
 Le site est accessible localement sur :
 
 http://site-equipe.test:8081
+
+
+Le script réalise automatiquement les opérations suivantes :
+
+- Récupération des dernières modifications Git.
+- Construction de l'image Docker.
+- Suppression de l'ancien conteneur `site` si nécessaire (en libérant le port `8081` du TP 3 si besoin).
+- Lancement du nouveau conteneur `site` sur le port `8081:80`.
+- Vérification de la réponse HTTP du site.
+
+
+En cas de réussite, le script affiche « Déploiement réussi ».
+En cas d'échec, il affiche un message d'erreur.
+
 
 ## Statistiques du site
 
